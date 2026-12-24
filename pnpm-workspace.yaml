@@ -1,0 +1,31 @@
+onlyBuiltDependencies:
+  - "@tailwindcss/oxide"
+  - esbuild
+  - sharp
+  - unrs-resolver
+allowBuilds:
+  "@tailwindcss/oxide": true
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
+minimumReleaseAgeExclude:
+  - '@brrrd/adapter'
+  - '@next/env@16.4.6'
+  - '@next/swc-darwin-arm64@16.4.6'
+  - '@next/swc-darwin-x64@16.4.6'
+  - '@next/swc-linux-arm64-gnu@16.4.6'
+  - '@next/swc-linux-arm64-musl@16.4.6'
+  - '@next/swc-linux-x64-gnu@16.4.6'
+  - '@next/swc-linux-x64-musl@16.4.6'
+  - '@next/swc-win32-arm64-msvc@16.4.6'
+  - '@next/swc-win32-x64-msvc@16.4.6'
+  - 'next@16.4.6'
+  - '@comwit/state'
+  - '@comwit/ui'
+  - '@comwit/ui-templates'
+  - 'comwit-ui'
+  - '@ssgoi/core@8.0.0'
+  - '@ssgoi/react@8.0.0'
+# Keep the Next router fix local to this project when using a shared pnpm store.
+enableGlobalVirtualStore: false
+virtualStoreDir: node_modules/.pnpm
