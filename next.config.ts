@@ -17,7 +17,7 @@ const STATIC_SHELL_CACHE_SECONDS = 365 * 24 * 60 * 60;
 // Pages for signing in, paying, a signed-in account or managing the site are
 // never framed by another origin, the console included. Add the path here when
 // such a page gets a different address.
-const SELF_ONLY_FRAME_PATHS = [ADMIN_BASE_PATH, "/login", "/signup", "/checkout", "/account"];
+const SELF_ONLY_FRAME_PATHS = [ADMIN_BASE_PATH, "/reserve", "/booking", "/login", "/signup", "/checkout", "/account"];
 const frameProtectionHeaders = frameHeaderRules({
   development: process.env.NODE_ENV === "development",
   selfOnlyPaths: SELF_ONLY_FRAME_PATHS,

@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- 공유 이미지의 원본. 이름, 사진, 도면을 고친 뒤 1200×630 화면으로 열어 찍어서 public/og.png 에 저장한다. -->
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/advent-pro/wdth.css" />
+<style>
+  body {
+    width: 1200px;
+    height: 630px;
+    margin: 0;
+    overflow: hidden;
+    background: #ecebe9;
+  }
+  text {
+    fill: #111110;
+    font-family: "Advent Pro Variable", sans-serif;
+    font-stretch: 110%;
+    font-weight: 200;
+  }
+</style>
+<!-- 숫자는 cm. src/lib/sample-venue/items.ts 의 도면과 같다. -->
+<svg viewBox="-120 -66 2240 1176" width="1200" height="630">
+  <path d="M0 60V0H2040V700H2025M1925 700H1540V330M1540 140V0M1540 700V1040H0V980M620 0V110M620 370V1040" fill="none" stroke="#111110" stroke-width="12" />
+  <path d="M858 318h44v44h-44zM1258 318h44v44h-44z" fill="#111110" />
+  <path d="M2025 700V600A100 100 0 0 0 1925 700" fill="none" stroke="#111110" stroke-width="3" />
+  <image href="../../public/venue/front-tall.webp" x="150" y="365" width="410" height="615" />
+  <image href="../../public/venue/main.webp" x="680" y="460" width="780" height="520" />
+  <image href="../../public/venue/back.webp" x="1600" y="315" width="325" height="325" />
+  <text transform="translate(74 955) rotate(-90)" font-size="220" textLength="700">VACANT</text>
+  <path d="M0 190H1975V950H1590" fill="none" stroke="#cf3a24" stroke-width="5" />
+</svg>

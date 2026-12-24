@@ -1,41 +1,34 @@
 'use client'
 
-import { LayoutDashboardIcon, UserRoundCogIcon } from '@comwit/ui/icons'
+import { CalendarDaysIcon, HouseIcon, ImageIcon, ListIcon, UserRoundCogIcon } from '@comwit/ui/icons'
 
 import { BrandMark } from '@/lib/components/brand-mark'
 import { adminRoutes } from '@/lib/admin-routes'
 import { useAdminUser } from '@/services/admin/state/user'
 import { AdminShell, type AdminNavGroup } from '@/services/admin/_components'
 
-// TODO: Add real menu groups/items; group labels display uppercase in the sidebar.
-//   { label: 'Operations', items: [{ label, href, icon }, ...] }, { label: 'Settings', items: [...] }
 const navGroups: AdminNavGroup[] = [
   {
-    label: '운영',
+    label: '대관',
     items: [
-      {
-        label: '대시보드',
-        href: adminRoutes.dashboard,
-        icon: LayoutDashboardIcon,
-      },
+      { label: '대관 신청', href: adminRoutes.dashboard, icon: ListIcon },
+      { label: '요금과 막기', href: adminRoutes.days, icon: CalendarDaysIcon },
+    ],
+  },
+  {
+    label: '공간',
+    items: [
+      { label: '방과 요금', href: adminRoutes.rooms, icon: ImageIcon },
+      { label: '공간 정보와 도면', href: adminRoutes.venue, icon: HouseIcon },
     ],
   },
   {
     label: '설정',
-    items: [
-      { label: '내 계정', href: adminRoutes.account, icon: UserRoundCogIcon },
-    ],
+    items: [{ label: '내 계정', href: adminRoutes.account, icon: UserRoundCogIcon }],
   },
 ]
 
-const adminBrand = (
-  <span className="flex items-center gap-1.5">
-    <BrandMark size={28} />
-    <span className="text-title-md leading-none font-bold text-foreground">
-      Admin
-    </span>
-  </span>
-)
+const adminBrand = <BrandMark className="text-title-lg text-foreground" />
 
 /** Keep user subscriptions and UI in children of the hydration adapter. */
 export function AdminLayoutContent({
@@ -60,6 +53,7 @@ export function AdminLayoutContent({
       navGroups={navGroups}
       homeHref={adminRoutes.dashboard}
       onSignOut={handleSignOut}
+      breadcrumbRoot="관리"
     >
       {children}
     </AdminShell>

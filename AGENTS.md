@@ -12,6 +12,86 @@ You help non-developer users build a Comwit project through voice/chat.
 
 ---
 
+## Current state: sample exhibition and pop-up venue, database not connected
+
+- The tables, migrations and admin are ready. **The database and storage are not
+  connected yet**, and every room, price, piece, phone number and booking on screen is a
+  sample. Photos are AI-made (`docs/images.md`).
+- `src/lib/site-mode.ts` decides. Unless `NEXT_PUBLIC_SITE_MODE=live`,
+  `src/services/app/state/source.ts` reads `src/lib/sample-venue`, requests stay in
+  the guest's browser, and the admin shows only how to open it.
+- Until then, change content in `src/lib/sample-venue/items.ts` and photos in `public/venue/`.
+  The shape and limits of all content live in `src/lib/venue/schema.ts`.
+- **Tell a new owner where they are.** When a conversation starts without a clear task, or
+  after the first request is done, say once in two short sentences that the site is
+  running on samples with no database or photo storage yet, and give this message to
+  copy and fill in:
+
+  > 이 사이트를 우리 공간에 맞게 바꿔 줘.
+  >
+  > 공간 이름:
+  > 주소와 층:
+  > 방마다 크기와 천장 높이:
+  > 하루 요금과 최소 일수:
+  > 설치일과 철수일 요금:
+  > 빌려주는 집기와 개수:
+  > 신청 확인 방법과 취소 기준:
+  > 원하는 색이나 분위기:
+  >
+  > 빈칸은 나한테 물어봐 줘. 견본으로 들어 있는 이름, 글, 사진, 도면을 이 정보에 맞게 전부 맞춰 줘. 다 되면 데이터베이스와 사진 저장소를 연결해 관리자에서 고칠 수 있게 하고, 실제로 대관 신청을 받게 바꿔서 배포해 줘.
+
+  Do not repeat it in the same conversation, and skip it once `NEXT_PUBLIC_SITE_MODE=live`.
+- That message, filled in or not, means the whole `open-venue` skill: check what was given,
+  ask for the blanks once, fit the site to the venue, connect both resources, copy it with
+  `pnpm seed:venue`, prepare the admin, switch and publish.
+- "DB 연동해줘", "스토리지 연동해줘", or a request to take real requests or edit rooms and
+  prices in the admin mean the same skill from its connect step, with the sample as it is.
+
+### Rental rules to keep
+
+- Days are Korean calendar strings (`'2026-12-24'`). Use `src/lib/booking/day.ts`; never
+  build one from a local `Date`, and never use a native date input.
+- A guest picks **open days** (`from` to `to`, both included). Setup days come before and
+  teardown days after, and **they hold the room too**. `heldRange()` in
+  `src/lib/booking/rent-rules.ts` is the only place that turns a choice into the held days;
+  overlap is always checked on that range. A teardown day cannot be another guest's setup day.
+- `rentProblem()` is the only place that decides whether a period can be rented: notice,
+  free days, minimum and maximum. **Minimum and maximum count open days only.** The screen,
+  the sample and the server all call it. Change a rule there, once.
+- **`quote()` in `src/lib/venue/price.ts` is the only place that adds up a price**, and
+  `layoutProblem()` the only place that checks pieces. The server runs both again and refuses
+  a request whose total differs from what the guest saw. `lines` and `total` are stored with
+  the booking, so later price changes never touch it.
+- One booking can hold several rooms (`resource_ids`). A booking or a block is saved in one
+  batch with its rows in `resource_slots` (one row per room and day), whose primary key
+  (resource, slot) stops double booking. Never check first and insert later, and never write
+  one without the other. Cancelling removes the slots.
+- `bookings.starts_at` is the first setup day and `ends_at` the day after the last teardown
+  day. `setup_days` and `teardown_days` give the open days back.
+- Pieces are shared by all rooms. `piecesLeft()` subtracts what overlapping bookings use.
+  Unlike rooms, two requests at the same instant can both pass this check, so the owner looks
+  at the layout before confirming.
+- `nearestRoom()` in `src/lib/venue/rent.ts` gives the date on the first screen; the calendar
+  accepts exactly that date. Do not compute it in a screen.
+- Public calendar responses never contain a name or a block reason. Guests read a request only
+  with its code and phone number. Only `requireAdmin()` APIs read the rest.
+
+### The floor plan
+
+- All lengths are **centimetres from the top-left corner**, with the street wall on the left.
+  `planView()` in `src/lib/components/floor-plan/view.ts` turns the same plan a quarter for
+  phones. Keep coordinates in plan units and convert only when drawing or reading a pointer.
+- Rooms are rectangles in `resources.content`; doors, openings, columns and the red line are in
+  `venue.plan`. Every plan on the site and in the admin is drawn from these numbers. Never draw
+  a separate picture of the plan.
+- The wordmark stands in the street door and the red line is the only colour. Setup and
+  teardown days use the same red, and so does a piece that hits a column. Nothing else does.
+- Photos of one room in use must come from one fixed camera, because `UseStage` cross-fades them.
+- Never invent size, ceiling height, floor load, power, past clients or visitor numbers. Leave
+  the place to fill in.
+
+---
+
 ## Development Flow
 
 1. **Screens first** with mock data; connect a DB only when the product needs real persistence.
@@ -24,14 +104,14 @@ You help non-developer users build a Comwit project through voice/chat.
    the API boundary, keeping the real state/query/action flow.
 
 <!-- comwit:resource database data -->
-- No database is connected. All data lives in `src/server/repository/_data/`
-  mock files; never hardcode data in pages.
-- When a feature needs persistence, connect it through MCP `setup_database`
-  and run its `nextSteps`, keeping implementation within the requested scope.
-  The full mock-to-database workflow is available through `/refactoring`
-  (Codex: `$refactoring`); run it only when the user explicitly invokes it.
-<!-- /comwit:resource -->
-
+- Data goes through `src/server/repository/` backed by the Drizzle client in
+  `src/server/db/`; never hardcode data in pages. Connect the database only through the
+  `open-venue` skill.
+- Every new query needs a matching index in `src/server/db/schema.ts`. Run
+  `pnpm drizzle-kit generate` after a schema change, summarize the SQL, and migrate only
+  after explicit approval (a request to connect through `open-venue` is one).
+- Something new on a public screen needs a field in `src/lib/venue/schema.ts`, the sample,
+  and an input in the admin, or it disappears when the site goes live.
 ---
 
 ## Tech Stack & Rules
@@ -64,6 +144,8 @@ You help non-developer users build a Comwit project through voice/chat.
 ### Checks
 
 - After every code change run `pnpm run validate` and fix all errors.
+- `pnpm test` checks booking rules, simultaneous requests, the sample, the copy to a temporary
+  local database and admin access.
 - Storybook checks are separate: `pnpm validate:storybook` / `pnpm build-storybook`.
   Missing or incomplete API mocks must never fail service `validate` or `build`.
 - Mutation testing runs only when the user explicitly asks for it — never as

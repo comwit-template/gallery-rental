@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import type { Decorator } from '@storybook/nextjs-vite'
 import { AppLayoutClient } from '../../src/services/app/page/layout/client'
 import { AdminLayoutClient } from '../../src/services/admin/page/layout/client'
@@ -25,9 +26,11 @@ export const withPageShell: Decorator = (Story, context) => {
   }
   if (context.title.startsWith('사용자/')) {
     return (
-      <AppLayoutClient initialUser={null}>
-        <Story />
-      </AppLayoutClient>
+      <Suspense fallback={null}>
+        <AppLayoutClient>
+          <Story />
+        </AppLayoutClient>
+      </Suspense>
     )
   }
   throw new Error(

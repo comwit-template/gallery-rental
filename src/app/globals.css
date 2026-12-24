@@ -2,18 +2,52 @@
 @import "tw-animate-css";
 @import "./comwit-tokens.css";
 
-/* Project theme: override comwit-tokens.css L0 values here, without editing components.
+/* 베이컨트 테마. 회백색 종이, 검은 선, 공사용 연필의 붉은 선 하나뿐이다.
+   아래 값을 바꾸면 사이트와 관리자 전체가 바뀐다. 전역 요소 규칙은 @layer base 안에 둔다. */
+:root {
+  --canvas: #ecebe9; /* 종이 */
+  --canvas-raised: #f5f4f3;
+  --canvas-overlay: #f5f4f3;
+  --surface-subtle: #e2e1de;
+  --fill: #dad8d5;
+  --fill-strong: #cbc9c5;
 
-   :root {
-     --brand: #0b68ba;         Buttons, links, focus, and selection
-     --brand-strong: #08528f;  Hover
-     --radius-scale: 0.6;     Scale all radii
-   }
+  --ink: #111110; /* 선 */
+  --ink-soft: #3d3c3a;
+  --ink-muted: #615f5c;
+  --ink-subtle: #83817d;
 
-   Put global element rules (button, h1, etc.) in @layer base. Unlayered rules
-   override Tailwind utilities and silently alter press states, focus rings, and fonts. */
+  --line: #d0ceca;
+  --line-strong: #9a9894;
+
+  --brand: #111110;
+  --brand-strong: #33322f;
+  --brand-ink: #111110;
+  --brand-surface: #e2e1de;
+
+  --pencil: #cf3a24; /* 붉은 연필. 빈 날짜로 가는 선과 설치·철수에만 쓴다 */
+
+  --display-font: var(--font-sans);
+  --text-scale: 1.04;
+  /* 모서리는 모두 곧다. */
+  --radius: 0px;
+  --card-radius: 0px;
+  --pill-radius: 0px;
+}
+
+@theme inline {
+  /* 로고 글자, 날짜, 방의 기호에 쓰는 도면 글씨. 한글은 프리텐다드로 넘어간다. */
+  --font-draft: "Advent Pro Variable", var(--font-sans);
+  --color-pencil: var(--pencil);
+  --color-line-strong: var(--line-strong);
+}
 
 @layer base {
+  /* 한글이 낱말 가운데에서 끊기지 않게 한다. */
+  body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
   /* Always reserve the page scrollbar's space so layouts keep the same width whether or
      not the page scrolls. Dialog scroll locks (react-remove-scroll) add a margin equal to
      the scrollbar width; the gutter already holds that space, so cancel the margin.
@@ -23,5 +57,62 @@
   }
   html body[data-scroll-locked] {
     margin-right: 0 !important;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .draft {
+    font-family: var(--font-draft);
+    font-stretch: 110%;
+    font-weight: 200;
+    font-variant-numeric: normal;
+  }
+  /* 이미 찬 날. 도면에서 막힌 곳을 나타내는 가는 빗금 */
+  .hatch {
+    background: repeating-linear-gradient(135deg, var(--line-strong) 0 1px, transparent 1px 6px);
+  }
+  /* 설치일과 철수일. 붉은 연필로 그은 빗금 */
+  .hatch-pencil {
+    background: repeating-linear-gradient(135deg, var(--pencil) 0 1px, transparent 1px 5px);
+  }
+  /* 붉은 선이 문에서 빈 날짜까지 한 번 그어진다. pathLength 를 1 로 두고 쓴다. */
+  .walk {
+    stroke-dasharray: 1;
+    animation: walk 2.6s cubic-bezier(0.6, 0, 0.2, 1) 0.5s both;
+  }
+  .rise {
+    animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .walk,
+    .rise {
+      animation-duration: 1ms;
+      animation-delay: 0s;
+    }
+  }
+}
+
+@keyframes walk {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
   }
 }

@@ -27,6 +27,8 @@ const config: StorybookConfig = {
     return mergeConfig(config, {
       resolve: {
         alias: [
+          // 브라우저 로그인 요청은 스토리북에서 보내지 않는다.
+          { find: '@/lib/auth-client/admin', replacement: fileURLToPath(new URL('./mocks/auth-client.ts', import.meta.url)) },
           { find: '@', replacement: fileURLToPath(new URL('../src', import.meta.url)) },
         ],
       },
