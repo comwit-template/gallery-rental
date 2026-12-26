@@ -142,10 +142,10 @@ describe('같은 방을 겹쳐서 빌릴 수 없다', () => {
 
 describe('최소 일수와 받는 기간을 서버가 지킨다', () => {
   it('여는 날로 최소 일수와 최대 일수를 센다', async () => {
-    await expect(book('big', 5, 2)).rejects.toThrow('여는 날이 3일부터')
+    await expect(book('big', 5, 2)).rejects.toThrow('행사 기간은 최소 3일')
     await expect(book('small', 5, 1)).resolves.toBeTruthy()
-    await expect(book('big small', 15, 2)).rejects.toThrow('여는 날이 3일부터')
-    await expect(book('small', 15, 15)).rejects.toThrow('14일까지')
+    await expect(book('big small', 15, 2)).rejects.toThrow('행사 기간은 최소 3일')
+    await expect(book('small', 15, 15)).rejects.toThrow('행사 기간은 최대 14일')
   })
   it('설치 첫날이 정해 둔 날보다 이르면 받지 않는다', async () => {
     await expect(book('small', 2, 1)).rejects.toThrow('너무 가까워요')

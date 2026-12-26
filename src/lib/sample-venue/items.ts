@@ -14,7 +14,7 @@ const put = (piece: string, x: number, y: number, turn = 0): Placed => ({ piece,
 export const venue: Venue = {
   name: 'VACANT',
   koreanName: '베이컨트',
-  hero: { title: '비어 있어서 무엇이든 되는 방', text: '전시와 팝업스토어에 하루 단위로 빌려드리는 1층 공간이에요.' },
+  hero: { title: '전시·팝업을 위한 1층 대관', text: '전시와 팝업에 맞춘 집기 배치' },
   plan: {
     width: 2040,
     depth: 1040,
@@ -41,25 +41,25 @@ export const venue: Venue = {
     items: [
       {
         name: '전시',
-        text: '긴 벽에 그림을 걸고, 가벽을 세워 벽을 늘려요. 레일에 조명을 옮겨 달 수 있어요.',
+        text: '작품이 많으면 가벽으로 전시 면을 늘리고, 작품 위치에 맞춰 레일 조명을 옮길 수 있습니다.',
         image: inUse('show'),
         layout: [put('wall', 760, 560, 90), put('wall', 1080, 620), put('plinth', 960, 450), put('plinth', 1200, 450), put('plinth', 1400, 640), put('case', 1160, 840)],
       },
       {
         name: '팝업',
-        text: '행거와 긴 테이블이면 하루 만에 가게가 돼요. 길에서 앞방을 지나 큰방까지 한눈에 보여요.',
+        text: '길에서 앞방 너머 큰방까지 보입니다. 행거 옆에 전신 거울을 두고 긴 테이블에 상품을 진열할 수 있습니다.',
         image: inUse('popup'),
         layout: [put('rail', 1000, 120), put('rail', 1180, 120), put('mirror', 1290, 420), put('table', 1240, 660, 90), put('stage', 900, 700), put('rail', 670, 640, 90)],
       },
       {
         name: '촬영',
-        text: '빈 벽과 회색 바닥 앞에 물건 하나만 놓아 보세요. 하루만 빌려도 돼요.',
+        text: '제품 크기에 맞춰 낮은 단을 이어 붙이고, 긴 테이블을 소품 준비대로 활용할 수 있습니다.',
         image: inUse('shoot'),
         layout: [put('stage', 1080, 220), put('table', 760, 760), put('chair', 1320, 700), put('mirror', 1450, 480, 90)],
       },
       {
         name: '발표',
-        text: '의자를 줄지어 놓고 뒷벽을 화면으로 써요. 앞방은 손님을 맞는 자리로 남겨 두세요.',
+        text: '큰방 뒷벽에 발표 자료를 투사하고, 앞방을 함께 빌리면 접수 공간으로 쓸 수 있습니다.',
         image: inUse('talk'),
         layout: [
           ...[480, 570, 660, 750, 840].flatMap((y) => [900, 960, 1020, 1140, 1200, 1260].map((x) => put('chair', x, y))),
@@ -70,19 +70,19 @@ export const venue: Venue = {
   },
   pieces: [
     piece('wall', '가벽', 'wall', [240, 20, 240], 30000, 8, '흰 페인트로 칠한 이동 벽'),
-    piece('plinth', '좌대', 'box', [40, 40, 100], 5000, 12, '작은 것을 눈높이에'),
+    piece('plinth', '좌대', 'box', [40, 40, 100], 5000, 12, '소형 작품 전시용'),
     piece('rail', '행거', 'rail', [150, 50, 150], 10000, 8, '검은 철 행거'),
     piece('table', '긴 테이블', 'table', [240, 80, 74], 15000, 4, '자작나무 상판'),
     piece('chair', '접이식 의자', 'chair', [45, 50, 80], 1000, 40, '나무 등받이'),
-    piece('stage', '낮은 단', 'box', [120, 120, 20], 10000, 6, '붙여서 넓힐 수 있어요'),
+    piece('stage', '낮은 단', 'box', [120, 120, 20], 10000, 6, '여러 개를 이어서 사용'),
     piece('mirror', '전신 거울', 'mirror', [60, 45, 170], 5000, 3, '기대어 세우는 거울'),
     piece('case', '유리 진열장', 'table', [120, 60, 95], 20000, 3, '잠금 없는 유리 덮개'),
   ],
-  priceNote: '부가세를 넣은 값이에요. 전기와 수도, 냉난방이 들어 있어요.',
+  priceNote: '대관료에는 부가세와 전기·수도·냉난방비가 포함됩니다.',
   refunds: [
-    { when: '설치일 30일 전까지', back: '전액' },
-    { when: '설치일 14일 전까지', back: '절반' },
-    { when: '그 뒤', back: '돌려드리지 못해요' },
+    { when: '설치일 30일 전까지', back: '전액 환불' },
+    { when: '설치일 29~14일 전', back: '50% 환불' },
+    { when: '설치일 13일 전부터', back: '환불 불가' },
   ],
   closures: [
     { day: '2027-02-06', name: '설날' },
@@ -91,24 +91,24 @@ export const venue: Venue = {
   ],
   booking: { setupPercent: 50, teardownPercent: 50, maxSetup: 3, maxTeardown: 2, lead: 3, months: 4 },
   guides: [
-    { title: '벽', text: '못과 나사를 써도 돼요. 나가실 때 구멍을 메우고 같은 흰색으로 칠해 주세요. 페인트는 창고에 있어요.' },
-    { title: '짐', text: '앞방의 접이문이 활짝 열려서 큰 짐도 바로 들어와요. 뒷문 앞에 차를 잠시 세울 수 있어요.' },
-    { title: '소리', text: '위층에 이웃이 있어 저녁 9시부터는 음악과 공구를 쓸 수 없어요.' },
-    { title: '음식', text: '음료와 간단한 다과는 괜찮아요. 불을 쓰는 조리는 할 수 없어요.' },
-    { title: '철수', text: '마지막 날 저녁 8시까지 처음처럼 비워 주세요. 쓰레기는 함께 가져가 주세요.' },
+    { title: '벽', text: '못과 나사를 사용할 수 있습니다. 철수할 때 구멍을 메우고 창고에 있는 흰색 페인트로 칠해 주세요.' },
+    { title: '짐', text: '큰 짐은 앞방 접이문을 열고 들일 수 있습니다. 설치·철수일에는 뒷문 앞에 잠시 정차할 수 있습니다.' },
+    { title: '소리', text: '위층 이웃을 위해 오후 9시부터는 음악을 틀거나 공구를 사용할 수 없습니다.' },
+    { title: '음식', text: '음료와 간단한 다과는 허용합니다. 불을 쓰는 조리는 금지합니다.' },
+    { title: '철수', text: '대관 마지막 날 오후 8시까지 공간을 원상 복구하고 쓰레기를 모두 가져가 주세요.' },
   ],
   location: {
-    address: '○○시 ○○구 빈터로 24, 1층 (견본 주소)',
+    address: '○○시 ○○구 빈터로 24, 1층',
     mapUrl: '',
     day: wide('street-day'),
     night: wide('street-night'),
     guides: [
-      { title: '걸어서', text: '큰길에서 빈터로로 들어와 두 번째 골목이에요. 1층 전체가 유리라 멀리서도 보여요.' },
-      { title: '차로', text: '건물에 주차장이 없어요. 걸어서 3분 거리의 공영 주차장을 이용해 주세요.' },
-      { title: '짐을 실은 차', text: '설치하는 날과 철수하는 날에는 뒷문 앞에 한 대를 세울 수 있어요. 오시는 시각을 미리 알려 주세요.' },
+      { title: '걸어서', text: '큰길에서 빈터로로 들어와 두 번째 골목의 유리 외벽 건물 1층입니다.' },
+      { title: '차로', text: '건물에 주차장이 없습니다. 공영 주차장에서 걸어서 3분 거리입니다.' },
+      { title: '짐을 실은 차', text: '설치·철수일에는 뒷문 앞에 한 대만 잠시 정차할 수 있습니다. 도착 시각을 미리 알려 주세요.' },
     ],
   },
-  contact: { phone: '010-0000-0000', email: '', owner: '홍길동', businessNumber: '000-00-00000' },
+  contact: { phone: '010-0000-0000', email: '', owner: '', businessNumber: '' },
 }
 
 /** 월~목, 금, 토·일 하루 요금 */
@@ -128,7 +128,7 @@ export const rooms: (RoomInput & { slug: string })[] = [
     slug: 'front',
     name: '앞방',
     line: '길과 맞닿은 유리문 안쪽',
-    text: '접이문을 다 열면 길이 방 안까지 들어와요. 지나가던 사람이 먼저 보는 자리라 작은 팝업이나 입구로 써요.',
+    text: '거리에서 바로 들어오는 방입니다. 소규모 팝업이나 큰방 행사의 접수 공간으로 쓰기 좋습니다.',
     place: { x: 0, y: 0, width: 620, depth: 1040 },
     window: photo('front-tall', 1024, 1536),
     mobileWindow: wide('front'),
@@ -143,7 +143,7 @@ export const rooms: (RoomInput & { slug: string })[] = [
     slug: 'main',
     name: '큰방',
     line: '기둥 두 개와 긴 벽',
-    text: '가장 넓은 방이에요. 뒷벽에는 문도 창도 없어서 큰 그림을 걸거나 화면으로 쓰기 좋아요. 기둥은 옮길 수 없어요.',
+    text: '세 방 중 가장 넓습니다. 문과 창이 없는 뒷벽에 대형 작품을 걸거나 영상을 투사할 수 있습니다. 기둥 두 개는 고정입니다.',
     place: { x: 620, y: 0, width: 920, depth: 1040 },
     window: wide('main'),
     mobileWindow: inUse('empty'),
@@ -158,7 +158,7 @@ export const rooms: (RoomInput & { slug: string })[] = [
     slug: 'back',
     name: '뒷방',
     line: '천창 하나뿐인 조용한 방',
-    text: '창이 없고 천장에서만 빛이 내려와요. 영상 작업이나 작품 하나를 오래 보게 하는 자리로 어울려요.',
+    text: '옆 창 없이 천창으로만 빛이 들어옵니다. 영상 작업이나 단일 작품 전시에 적합합니다.',
     place: { x: 1540, y: 0, width: 500, depth: 700 },
     window: photo('back', 1200, 1200),
     mobileWindow: photo('back', 1200, 1200),
@@ -172,6 +172,6 @@ export const rooms: (RoomInput & { slug: string })[] = [
 ]
 
 export const questions: (QuestionInput & { id: string })[] = [
-  { id: 'use', label: '무엇으로 쓰세요?', kind: 'choice', options: ['전시', '팝업', '촬영', '발표', '다른 일'], required: true },
-  { id: 'truck', label: '짐을 실은 차가 오나요?', kind: 'choice', options: ['승용차', '1톤 트럭', '더 큰 차', '아니요'], required: false },
+  { id: 'use', label: '이용 목적', kind: 'choice', options: ['전시', '팝업', '촬영', '발표', '기타'], required: true },
+  { id: 'truck', label: '짐 운반 차량', kind: 'choice', options: ['승용차', '1톤 트럭', '더 큰 차', '없음'], required: false },
 ]

@@ -25,11 +25,12 @@ function runsOf(days: RentDay[]): { state: RentDay['state']; from: number; lengt
 export function Schedule({ venue, rooms }: { venue: Venue; rooms: Room[] }) {
   const { calendar, failed } = useRents()
   return (
-    <section aria-label="비어 있는 날" className={cn(container, 'pt-24 md:pt-44')}>
+    <section aria-label="방별 대관 일정" className={cn(container, 'pt-16 md:pt-24')}>
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-2">
-        <h2 className={sectionTitle}>비어 있는 날</h2>
-        <p className="flex items-center gap-2 text-body text-soft-foreground"><span aria-hidden="true" className="hatch inline-block h-4 w-7 border border-foreground" /> 이미 찬 날</p>
+        <h2 className={sectionTitle}>방별 대관 일정</h2>
+        <p className="flex items-center gap-2 text-body text-soft-foreground"><span aria-hidden="true" className="hatch inline-block h-4 w-7 border border-foreground" /> 예약·휴무</p>
       </div>
+      <p className="mt-3 text-label text-soft-foreground">방을 선택하면 설치·철수일과 최소 행사 기간을 반영한 첫 일정을 확인할 수 있습니다.</p>
       {failed ? <p role="alert" className="mt-6 text-body text-destructive">{failed}</p> : null}
       {calendar ? <Chart venue={venue} rooms={rooms} calendar={calendar} /> : failed ? null : <Skeleton className="mt-8 h-64 w-full" />}
     </section>

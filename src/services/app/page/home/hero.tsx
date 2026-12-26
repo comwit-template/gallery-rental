@@ -1,12 +1,11 @@
 'use client'
 
 import Link from 'next/link'
-import { dayLabel } from '@/lib/booking'
+import { dayLabel, dayOn } from '@/lib/booking'
 import { planView, Walls, type Frame } from '@/lib/components/floor-plan'
 import { focusRing } from '@/lib/interaction'
 import { cn } from '@/lib/utils'
-import { josa } from '@/lib/utils/josa'
-import { nearestRoom, windowArea, type Room, type Venue } from '@/lib/venue'
+import { fromPrice, nearestRoom, windowArea, won, type Room, type Venue } from '@/lib/venue'
 import { container, DraftDay, Photo, useRents } from '@/services/app/_components'
 
 /** 넓은 화면은 가로 도면, 휴대폰은 같은 도면을 오른쪽으로 돌려 문이 맨 위에 온다. */
@@ -48,7 +47,10 @@ function Sheet({ venue, rooms, upright = false, className }: { venue: Venue; roo
         return (
           <Link key={room.id} href={`/rooms#${room.slug}`} style={view.place(frame)} className={cn('group absolute block', focusRing)}>
             <Photo image={image} alt={`비어 있는 ${room.name}`} sizes={upright ? '80vw' : `${Math.round((frame.width / view.box.width) * 100)}vw`} eager={index < 2} className="size-full" />
-            <span className="absolute bottom-full left-0 mb-1 text-caption whitespace-nowrap underline-offset-4 group-hover:underline max-md:sr-only">{room.name}</span>
+            <span className="absolute left-0 bg-background px-1.5 py-0.5 text-caption leading-tight whitespace-nowrap max-xl:top-0 xl:bottom-full xl:mb-1 xl:px-0">
+              <strong className="font-semibold underline-offset-4 group-hover:underline">{room.name}</strong>
+              <span className="ml-2 max-md:hidden md:max-xl:ml-0 md:max-xl:block">하루 {won(fromPrice(room))}부터<span className="max-xl:hidden"> · </span><span className="max-xl:block">최소 {room.minDays}일</span></span>
+            </span>
           </Link>
         )
       })}
@@ -86,16 +88,21 @@ function Wordmark({ name, from, to, view }: { name: string; from: number; to: nu
 function Nearest({ venue, rooms, upright, style }: { venue: Venue; rooms: Room[]; upright: boolean; style: React.CSSProperties }) {
   const { calendar } = useRents()
   const found = calendar ? nearestRoom(venue, calendar, rooms) : null
-  if (!found) return null
+  if (!found || !calendar) return null
+  const price = dayOn(calendar.rooms[found.room.id], found.day)?.price
   return (
     <Link
       href={`/reserve?room=${found.room.slug}&from=${found.day}`}
       style={style}
-      aria-label={`${found.room.name}, ${dayLabel(found.day)}부터 비어 있어요. 날짜 고르기`}
+      aria-label={`${found.room.name}, ${dayLabel(found.day)} 행사 시작 가능. 대관 가능일·요금 보기`}
       className={cn('rise absolute flex', upright ? 'items-end gap-3' : 'flex-col justify-end', focusRing)}
     >
-      <span className={cn('draft tracking-[-0.02em]', upright ? 'text-[15.5vw] leading-[0.8]' : 'text-[6.4vw] leading-[0.95] min-[1720px]:text-[6.9rem]')}><DraftDay day={found.day} /></span>
-      <span className={cn('text-label', !upright && 'mt-0.5')}>{josa(found.room.name, '이', '가')} 비어 있어요</span>
+      <span className={cn('draft tracking-[-0.02em]', upright ? 'text-[15.5vw] leading-[0.8]' : 'text-[5vw] leading-[0.95] min-[1720px]:text-[5.3rem]')}><DraftDay day={found.day} /></span>
+      <span className="text-caption leading-snug lg:text-label">
+        {found.room.name} 첫 행사 가능일
+        {upright && price !== undefined ? <span className="block font-medium">하루 {won(price)}</span> : null}
+      </span>
+      {!upright ? <span className="absolute top-full mt-4 bg-primary px-3 py-2 text-caption whitespace-nowrap text-primary-foreground lg:px-5 lg:py-3 lg:text-label">대관 가능일·요금 보기</span> : null}
     </Link>
   )
 }

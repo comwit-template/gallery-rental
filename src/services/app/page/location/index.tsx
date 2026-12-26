@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { CheckIcon, CopyIcon, ExternalLinkIcon, PhoneIcon } from '@comwit/ui/icons'
 import { Button } from '@/lib/components/ui/button'
 import { toast } from '@/lib/components/ui/toast'
+import { sampleSite } from '@/lib/site-mode'
 import { cn } from '@/lib/utils'
 import { container, pageTitle, Photo, Rows } from '@/services/app/_components'
 import { useVenue } from '@/services/app/state/venue'
@@ -25,7 +26,7 @@ export default function Location() {
             {location.mapUrl ? (
               <Button asChild variant="outline" className="h-12 bg-transparent px-5"><Link href={location.mapUrl} prefetch={false} target="_blank" rel="noreferrer"><ExternalLinkIcon /> 지도에서 열기</Link></Button>
             ) : null}
-            <Button asChild variant="outline" className="h-12 bg-transparent px-5"><a href={`tel:${contact.phone}`}><PhoneIcon /> {contact.phone}</a></Button>
+            {!sampleSite ? <Button asChild variant="outline" className="h-12 bg-transparent px-5"><a href={`tel:${contact.phone}`}><PhoneIcon /> {contact.phone}</a></Button> : null}
           </p>
         </div>
         <Rows wide rows={location.guides.map(({ title, text }) => [title, text])} className="md:col-span-6" />
@@ -43,12 +44,12 @@ function CopyButton({ text }: { text: string }) {
       onClick={() =>
         navigator.clipboard.writeText(text).then(
           () => setCopied(true),
-          () => toast.error('복사하지 못했어요. 주소를 길게 눌러 주세요.'),
+          () => toast.error('주소를 복사하지 못했습니다. 주소를 직접 선택해 주세요.'),
         )
       }
     >
       {copied ? <CheckIcon /> : <CopyIcon />}
-      {copied ? '복사했어요' : '주소 복사'}
+      {copied ? '복사 완료' : '주소 복사'}
     </Button>
   )
 }

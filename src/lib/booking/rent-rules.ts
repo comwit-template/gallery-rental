@@ -6,7 +6,7 @@ export type RentRule = { minDays: number; maxDays: number }
 /** 고른 기간. from 부터 to 까지(양끝 포함)가 여는 날이고, 그 앞뒤로 설치일과 철수일이 붙는다. */
 export type RentSpan = { from: Day; to: Day; setup: number; teardown: number }
 export type DayRole = 'setup' | 'open' | 'teardown'
-export const ROLE_NAMES: Record<DayRole, string> = { setup: '설치', open: '여는 날', teardown: '철수' }
+export const ROLE_NAMES: Record<DayRole, string> = { setup: '설치', open: '행사일', teardown: '철수' }
 
 export const openDays = ({ from, to }: Pick<RentSpan, 'from' | 'to'>): number => daysBetween(from, to) + 1
 
@@ -43,8 +43,8 @@ export function rentProblem(rule: RentRule, days: RentDay[], span: RentSpan, ear
   const held = daysFrom(start, end).map((day) => dayOn(days, day))
   if (held.some((day) => !day)) return '아직 신청을 받지 않는 날짜예요.'
   if (held.some((day) => day!.state !== 'open')) return '설치일부터 철수일 사이에 이미 찬 날이 있어요. 기간을 다시 골라 주세요.'
-  if (count < rule.minDays) return `여는 날이 ${rule.minDays}일부터예요.`
-  if (count > rule.maxDays) return `여는 날은 ${rule.maxDays}일까지예요.`
+  if (count < rule.minDays) return `행사 기간은 최소 ${rule.minDays}일입니다.`
+  if (count > rule.maxDays) return `행사 기간은 최대 ${rule.maxDays}일입니다.`
   return null
 }
 

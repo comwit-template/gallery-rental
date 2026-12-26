@@ -68,9 +68,9 @@ describe('설치일과 철수일까지 방을 차지한다', () => {
   })
   it('최소 일수와 최대 일수는 설치일과 철수일을 빼고 센다', () => {
     const three = { minDays: 3, maxDays: 5 }
-    expect(rentProblem(three, days(), span('2027-01-02', '2027-01-03', 2, 2), MON)).toBe('여는 날이 3일부터예요.')
+    expect(rentProblem(three, days(), span('2027-01-02', '2027-01-03', 2, 2), MON)).toBe('행사 기간은 최소 3일입니다.')
     expect(rentProblem(three, days(), span('2027-01-02', '2027-01-04', 2, 2), MON)).toBeNull()
-    expect(rentProblem(three, days(), span('2027-01-02', '2027-01-07'), MON)).toBe('여는 날은 5일까지예요.')
+    expect(rentProblem(three, days(), span('2027-01-02', '2027-01-07'), MON)).toBe('행사 기간은 최대 5일입니다.')
   })
   it('거꾸로 된 기간, 너무 이른 설치, 받지 않는 날짜를 막는다', () => {
     expect(rentProblem(rule, days(), span('2027-01-05', '2027-01-04'), MON)).toContain('앞으로 고를 수 없어요')

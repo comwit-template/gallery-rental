@@ -28,10 +28,10 @@ export function quote(venue: Pick<Venue, 'pieces' | 'booking'>, rooms: { room: R
     const priceOn = (role: string) => roles.filter((one) => one.role === role).map(({ day }) => dayOn(days, day)?.price ?? 0)
     const sum = (prices: number[], percent = 100) => prices.reduce((all, price) => all + Math.round((price * percent) / 100), 0)
     const open = priceOn('open')
-    lines.push({ label: `${room.name} ${open.length}일`, detail: byPrice(open), amount: sum(open) })
+    lines.push({ label: `${room.name} 행사 ${open.length}일`, detail: byPrice(open), amount: sum(open) })
     for (const [role, name, percent] of [['setup', '설치', venue.booking.setupPercent], ['teardown', '철수', venue.booking.teardownPercent]] as const) {
       const prices = priceOn(role)
-      if (prices.length) lines.push({ label: `${room.name} ${name} ${prices.length}일`, detail: percent ? `하루 요금의 ${percent}%` : '요금을 받지 않아요', amount: sum(prices, percent) })
+      if (prices.length) lines.push({ label: `${room.name} ${name} ${prices.length}일`, detail: percent ? `하루 요금의 ${percent}%` : '무료', amount: sum(prices, percent) })
     }
   }
   const counts = countPieces(layout)
@@ -41,7 +41,7 @@ export function quote(venue: Pick<Venue, 'pieces' | 'booking'>, rooms: { room: R
     const times = piece.per === 'day' ? openDays(span) : 1
     lines.push({
       label: `${piece.name} ${count}개`,
-      detail: piece.price ? [won(piece.price), `${count}개`, piece.per === 'day' && `${times}일`].filter(Boolean).join(' × ') : '대관료에 들어 있어요',
+      detail: piece.price ? [won(piece.price), `${count}개`, piece.per === 'day' && `${times}일`].filter(Boolean).join(' × ') : '대관료에 포함',
       amount: piece.price * count * times,
     })
   }

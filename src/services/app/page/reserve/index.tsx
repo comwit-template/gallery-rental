@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { phoneSchema, readAnswers, type VenueView } from '@/lib/venue'
+import { sampleSite } from '@/lib/site-mode'
 import { cn } from '@/lib/utils'
 import { container, useRents } from '@/services/app/_components'
 import { useBooking } from '@/services/app/state/booking'
@@ -38,7 +39,7 @@ function ReserveSteps({ view }: { view: VenueView }) {
       name: person.name.trim() ? undefined : '이름을 적어 주세요.',
       phone: phone.success ? undefined : '전화번호를 확인해 주세요.',
       answers: 'error' in read ? read.error : undefined,
-      agreed: person.agreed ? undefined : '동의해야 신청할 수 있어요.',
+      agreed: person.agreed ? undefined : sampleSite ? '저장에 동의해 주세요.' : '개인정보 수집·이용에 동의해 주세요.',
     }
     setErrors(found)
     const first = (['name', 'phone', 'answers', 'agreed'] as const).find((key) => found[key])

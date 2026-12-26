@@ -32,8 +32,8 @@ function Planner({ view: { venue, rooms } }: { view: VenueView }) {
     <div className={cn(container, 'pt-8 pb-16 md:pt-14 md:pb-28')}>
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
         <div>
-          <h1 className={pageTitle}>도면에 놓아 보기</h1>
-          <p className="mt-2 text-body text-soft-foreground">한 칸이 1m예요. 누르거나 끌어서 놓고, 놓은 것은 끌어서 옮겨요.</p>
+          <h1 className={pageTitle}>도면에 집기 배치하기</h1>
+          <p className="mt-2 text-body text-soft-foreground">도면 한 칸은 1m입니다. 집기 사이의 통로 폭을 가늠하고 배치도를 링크로 공유할 수 있습니다.</p>
         </div>
         <div role="group" aria-label="준비한 배치" className="flex flex-wrap gap-2">
           {venue.uses.items.filter((use) => use.layout.length).map((use) => (
@@ -51,13 +51,13 @@ function Planner({ view: { venue, rooms } }: { view: VenueView }) {
           onClick={() =>
             navigator.clipboard.writeText(window.location.href).then(
               () => setCopied(true),
-              () => toast.error('복사하지 못했어요. 주소창의 주소를 복사해 주세요.'),
+              () => toast.error('링크를 복사하지 못했습니다. 주소창에서 복사해 주세요.'),
             )
           }
         >
-          {copied ? <CheckIcon /> : <CopyIcon />} {copied ? '복사했어요' : '주소 복사'}
+          {copied ? <CheckIcon /> : <CopyIcon />} {copied ? '복사 완료' : '배치도 링크 복사'}
         </Button>
-        <Button asChild className={cn(bigButton, 'max-sm:flex-1')}><Link href={`/reserve${next.size ? `?${next}` : ''}`}>날짜 고르기</Link></Button>
+        <Button asChild className={cn(bigButton, 'max-sm:flex-1')}><Link href={`/reserve${next.size ? `?${next}` : ''}`}>대관 가능일·요금 보기</Link></Button>
       </div>
     </div>
   )

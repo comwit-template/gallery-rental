@@ -8,7 +8,7 @@ const tabs = [
   { href: '/', label: '홈' },
   { href: '/rooms', label: '공간' },
   { href: '/reserve', label: '날짜' },
-  { href: '/plan', label: '놓아 보기' },
+  { href: '/plan', label: '집기 배치' },
   { href: '/price', label: '요금' },
 ]
 

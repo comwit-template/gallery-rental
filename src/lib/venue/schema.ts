@@ -32,7 +32,7 @@ const guides = (max: number) => z.array(z.object({ title: text(30, '제목'), te
 /** 도면에 그리는 모양 */
 export const SHAPES = { wall: '벽', box: '상자', rail: '행거', table: '테이블', chair: '의자', mirror: '거울' } as const
 /** 요금을 세는 방법. rent 는 빌리는 동안 한 번, day 는 여는 날마다 */
-export const PER = { rent: '한 번', day: '여는 날마다' } as const
+export const PER = { rent: '대관 1회 기준', day: '행사 1일 기준' } as const
 
 /** 빌려주는 집기 하나. 크기는 도면에 그대로 그린다. */
 export const pieceSchema = z.object({

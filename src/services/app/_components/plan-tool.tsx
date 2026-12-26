@@ -8,7 +8,7 @@ import { Grid, PlacedSymbol, planView, Symbol, Walls, type PlanView } from '@/li
 import { focusRing } from '@/lib/interaction'
 import { cn } from '@/lib/utils'
 import { josa } from '@/lib/utils/josa'
-import { countPieces, freeSpot, hitsColumn, keepInside, layoutIn, piecesLeft, roomAt, type Piece, type Placed, type RentCalendar, type Room, type Venue } from '@/lib/venue'
+import { won, countPieces, freeSpot, hitsColumn, keepInside, layoutIn, piecesLeft, roomAt, type Piece, type Placed, type RentCalendar, type Room, type Venue } from '@/lib/venue'
 
 type Props = {
   venue: Venue
@@ -212,7 +212,7 @@ export function PlanTool({ venue, rooms, picked, layout, onChange, used = {}, sp
           <p className="text-label leading-tight lg:text-body">집기 {layout.length}개</p>
           <Button type="button" variant="outline" className={tool} onClick={() => onChange([])}>모두 빼기</Button>
         </>
-      ) : <p className="text-label leading-snug text-pretty text-muted-foreground">집기를 누르거나 도면으로 끌어 오세요.</p>}
+      ) : <p className="text-label leading-snug text-pretty text-muted-foreground">집기를 선택하거나 도면으로 끌어오세요.</p>}
     </div>
   )
 
@@ -236,12 +236,13 @@ export function PlanTool({ venue, rooms, picked, layout, onChange, used = {}, sp
                   if (dragged.current) return void (dragged.current = false)
                   add(freeSpot(plan, picked, pieces, layout, piece))
                 }}
-                aria-label={`${piece.name} 놓기. ${rest > 0 ? `${rest}개 남았어요` : '모두 놓았어요'}`}
+                aria-label={`${piece.name} 놓기. ${rest > 0 ? `${rest}개 남음` : '남은 수량 없음'}`}
                 className={cn('flex w-30 cursor-grab touch-pan-x flex-col px-3 pt-2 pb-3 text-left select-none hover:bg-card disabled:cursor-default disabled:opacity-40 md:w-full', focusRing)}
               >
                 <svg viewBox="-130 -70 260 140" aria-hidden="true" className="h-16 w-full"><Symbol piece={piece} /></svg>
                 <span className="mt-1 text-label font-medium">{piece.name}</span>
-                <span className="text-caption text-muted-foreground tabular-nums">{counts[piece.id] ? `${counts[piece.id]}개 놓음` : `${Math.max(0, rest)}개 있음`}</span>
+                <span className="text-caption tabular-nums">{piece.price ? `${won(piece.price)} / ${piece.per === 'rent' ? '회' : '행사일'}` : '대관료에 포함'}</span>
+                <span className="text-caption text-muted-foreground tabular-nums">{counts[piece.id] ? `${counts[piece.id]}개 배치` : `${Math.max(0, rest)}개 남음`}</span>
               </button>
             </li>
           )

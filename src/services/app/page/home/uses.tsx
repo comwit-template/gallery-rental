@@ -35,7 +35,7 @@ export function Uses({ venue }: { venue: Venue }) {
                 <p className="max-w-md text-body text-pretty text-soft-foreground">{current.text}</p>
                 {current.layout.length ? <Link href={`/plan?plan=${layoutParam(current.layout)}`} className={cn(textLink, 'mt-2')}>이 배치를 도면에서 보기</Link> : null}
               </div>
-            ) : <p className="text-body text-soft-foreground">지금은 비어 있어요. 하나를 눌러 보세요.</p>}
+            ) : <p className="text-body text-soft-foreground">용도에 맞는 배치도를 골라 집기 위치와 수량을 조정할 수 있습니다.</p>}
           </div>
         </div>
       </div>

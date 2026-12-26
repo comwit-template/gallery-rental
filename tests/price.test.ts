@@ -16,7 +16,7 @@ describe('총액', () => {
     // 금(1월 1일) 설치, 토·일·월 열고, 화 철수
     const { lines, total } = priced([big], { from: '2027-01-02', to: '2027-01-04', setup: 1, teardown: 1 })
     expect(lines).toEqual([
-      { label: '큰방 3일', detail: '150,000원 × 2일, 100,000원 × 1일', amount: 400000 },
+      { label: '큰방 행사 3일', detail: '150,000원 × 2일, 100,000원 × 1일', amount: 400000 },
       { label: '큰방 설치 1일', detail: '하루 요금의 50%', amount: 50000 },
       { label: '큰방 철수 1일', detail: '하루 요금의 30%', amount: 30000 },
     ])
@@ -34,7 +34,7 @@ describe('총액', () => {
     expect(lines.slice(3)).toEqual([
       { label: '테이블 2개', detail: '15,000원 × 2개', amount: 30000 },
       { label: '조명 1개', detail: '5,000원 × 1개 × 2일', amount: 10000 },
-      { label: '의자 1개', detail: '대관료에 들어 있어요', amount: 0 },
+      { label: '의자 1개', detail: '대관료에 포함', amount: 0 },
     ])
     expect(total).toBe(80000 + 20000 + 12000 + 40000)
   })

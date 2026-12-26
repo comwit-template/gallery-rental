@@ -3,7 +3,7 @@ import { buildMetadata } from "@/lib/seo";
 import { PageBones } from "@/services/app/_components";
 import PricePage from "@/services/app/page/price";
 
-export const metadata = buildMetadata({ title: "요금", description: "방마다 요일별 하루 요금, 설치일과 철수일 요금, 집기 요금과 취소 기준이에요.", path: "/price" });
+export const metadata = buildMetadata({ title: "요금", description: "방별 하루 대관료, 설치·철수일 요금, 집기 비용과 취소·환불 기준을 안내합니다.", path: "/price" });
 
 export default function Page() {
   return (

@@ -15,16 +15,17 @@ export function ConfirmStep({ venue, rooms, draft, person, questions }: { venue:
   const sheet = { plan: venue.plan, rooms, picked: picked.map(({ id }) => id), pieces: venue.pieces, layout, label: `집기 ${layout.length}개를 놓은 도면` }
   const rows = [
     ['방', picked.map(({ name }) => name).join(', ')],
-    ['여는 날', `${dayLabel(span.from)}${days > 1 ? ` – ${dayLabel(span.to)}` : ''}, ${days}일`],
-    ...(span.setup ? [['설치', `${dayLabel(start)}부터 ${span.setup}일`]] : []),
-    ...(span.teardown ? [['철수', `${dayLabel(addDays(end, -1))}까지 ${span.teardown}일`]] : []),
+    ['행사 기간', `${dayLabel(span.from)}${days > 1 ? ` – ${dayLabel(span.to)}` : ''}, ${days}일`],
+    ...(span.setup ? [['설치일', `${dayLabel(start)}부터 ${span.setup}일`]] : []),
+    ...(span.teardown ? [['철수일', `${dayLabel(addDays(end, -1))}까지 ${span.teardown}일`]] : []),
     ['신청자', [person.name, person.phone].filter(Boolean).join(', ')],
     ...questions.flatMap(({ id, label }) => (person.answers[id] ? [[label, person.answers[id]]] : [])),
-    ...(person.memo.trim() ? [['미리 하고 싶은 말', person.memo]] : []),
+    ...(person.memo.trim() ? [['요청 사항', person.memo]] : []),
   ]
   return (
     <>
-      <h1 className={pageTitle}>이대로 신청할까요?</h1>
+      <h1 className={pageTitle}>신청 내용 확인</h1>
+      {sampleSite ? <p className="mt-3 border border-foreground px-4 py-3 text-label">이 브라우저에만 저장합니다. 운영자에게 전송하지 않으며 실제 대관 접수·확정이나 결제는 없습니다.</p> : null}
       {layout.length ? (
         <div className="mt-7">
           <PlanSheet {...sheet} className="hidden w-full md:block" />
@@ -33,15 +34,18 @@ export function ConfirmStep({ venue, rooms, draft, person, questions }: { venue:
       ) : null}
       <Rows wide rows={rows} className="mt-7" />
       <QuoteLines {...price} className="mt-10 lg:hidden" />
-      <h2 className="mt-10 text-title-md font-medium">신청한 다음에는</h2>
-      <p className="mt-2 text-body text-pretty text-soft-foreground">신청은 아직 확정이 아니에요. 운영자가 쓰임과 날짜를 확인하고 전화나 문자로 확정과 입금 방법을 알려 드려요. 지금은 돈을 내지 않아요.</p>
+      {!sampleSite ? (
+        <>
+          <h2 className="mt-10 text-title-md font-medium">대관 확정과 입금</h2>
+          <p className="mt-2 text-body text-pretty text-soft-foreground">신청 시 결제는 없습니다. 운영자가 이용 목적과 일정을 검토한 뒤 전화나 문자로 대관 확정 여부와 입금 방법을 안내합니다.</p>
+        </>
+      ) : null}
       {venue.refunds.length ? (
         <>
-          <h2 className="mt-8 text-title-md font-medium">취소하면</h2>
+          <h2 className="mt-8 text-title-md font-medium">취소·환불 기준</h2>
           <Rows rows={venue.refunds.map(({ when, back }) => [when, back])} className="mt-3 max-w-xl" />
         </>
       ) : null}
-      {sampleSite ? <p className="mt-8 border border-foreground px-4 py-3 text-label">지금은 견본이라 신청해도 실제로 접수되지 않고 이 브라우저에만 남아요.</p> : null}
     </>
   )
 }

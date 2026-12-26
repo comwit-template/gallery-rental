@@ -19,7 +19,7 @@ export default function Rooms() {
       <div className={container}>
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
           <h1 className={pageTitle}>방 {rooms.length}개, 한 층</h1>
-          <p className="text-body text-soft-foreground">한 방만 빌려도 되고 층 전체를 빌려도 돼요. 한 칸이 1m예요.</p>
+          <p className="text-body text-soft-foreground">한 방부터 층 전체까지 대관할 수 있습니다. 도면 한 칸은 1m입니다.</p>
         </div>
         <div className="mt-6 md:mt-10">
           <PlanSheet plan={info.plan} rooms={rooms} pieces={[]} layout={[]} label={`${info.koreanName} 1층 도면. 가로 ${metre(info.plan.width)}, 세로 ${metre(info.plan.depth)}`} className="hidden w-full md:block" />
@@ -28,7 +28,7 @@ export default function Rooms() {
       </div>
       {rooms.map((room, index) => <RoomSection key={room.id} venue={info} room={room} flip={index % 2 === 1} />)}
       <section className={cn(container, 'grid gap-6 pt-24 md:grid-cols-12 md:gap-10 md:pt-40')}>
-        <h2 className="text-title-lg font-light md:col-span-4">쓰시기 전에</h2>
+        <h2 className="text-title-lg font-light md:col-span-4">공간 이용 수칙</h2>
         <Rows wide rows={info.guides.map(({ title, text }) => [title, text])} className="md:col-span-8" />
       </section>
     </div>
@@ -49,7 +49,7 @@ function weekPrices(room: Room): string {
 function RoomSection({ venue, room, flip }: { venue: Venue; room: Room; flip: boolean }) {
   const rows = [
     ...room.specs.map(({ name, value }) => [name, value]),
-    ['여는 날', `${room.minDays}일부터 ${room.maxDays}일까지`],
+    ['행사 기간', `${room.minDays}일부터 ${room.maxDays}일까지`],
     ['하루 요금', weekPrices(room)],
   ]
   const [first, ...rest] = room.photos
@@ -64,7 +64,7 @@ function RoomSection({ venue, room, flip }: { venue: Venue; room: Room; flip: bo
             <p className="mt-5 max-w-md text-body text-pretty text-soft-foreground">{room.text}</p>
             <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-2">
               <Button asChild className={bigButton}><Link href={`/reserve?room=${room.slug}`}>{room.name} 날짜 고르기</Link></Button>
-              {venue.pieces.length ? <Link href="/plan" className={textLink}>집기 놓아 보기</Link> : null}
+              {venue.pieces.length ? <Link href="/plan" className={textLink}>집기 배치하기</Link> : null}
             </div>
           </div>
           <Rows rows={rows} className="[&_dd]:whitespace-pre-line md:col-span-6" />
